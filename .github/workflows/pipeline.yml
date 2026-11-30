@@ -2,7 +2,7 @@ name: Notion pipeline to extract data
 
 on: 
   push:
-    branches: ["main"]
+    branches: ["main", "main-pipeline-fix"]
   schedule:
     - cron: "45 21,9 * * *"
 
