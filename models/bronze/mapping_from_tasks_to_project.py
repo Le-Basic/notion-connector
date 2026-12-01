@@ -1,0 +1,6 @@
+import pandas as pd
+from models.lib import fetch_raw_data
+import duckdb
+
+def mapping_from_tasks_to_projects(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
+    return fetch_raw_data("t_ches__properties__projet__relation", con).loc[:, ["id", "_dlt_parent_id"]]
