@@ -1,10 +1,12 @@
-import pandas as pd
 import os
-from dotenv import load_dotenv
 from pathlib import Path
+
+import pandas as pd
+from dotenv import load_dotenv
+
 from .connection import client
 
-sharepoint_folder_path = "3%20-%20POLE%20DONNEES/Z%20-%20Divers%20Code%20et%20Programmation/Notion-connector/data"
+sharepoint_folder_path = "3%20-%20POLE%20DONNEES/Z%20-%20Divers%20Code%20et%20Programmation/Notion-connector/data/test_mp"
 local_folder = "exports"
 load_dotenv()
 ONLY_LOCAL_DUMP = os.getenv("ONLY_LOCAL_DUMP", "") == "True"
@@ -22,7 +24,7 @@ def _export_to_csv(df: pd.DataFrame, file_name: str) -> None:
         :,
         ~df.columns.isin(["dlt_id"]),
     ].to_csv(_get_local_csv_path(file_name), index=False)
-    print("File {0} has been generated locally".format(file_name))
+    print(f"File {file_name} has been generated locally")
 
 
 def _upload_csv(file_name: str):
@@ -31,7 +33,7 @@ def _upload_csv(file_name: str):
     try:
         with open(local_path, "rb") as f:
             target_folder.upload_file(f).execute_query()
-        print("File {0} has been uploaded".format(file_name))
+        print(f"File {file_name} has been uploaded".format(file_name))
     except Exception as e:
         print(f"Couldn't upload file {file_name}. Error : ${e}")
 

@@ -1,5 +1,12 @@
-import pandas as pd
 
+import pandas as pd
+from hamilton.function_modifiers import save_to
+
+
+@save_to.sharepoint_csv(
+    file_name="brick_days.csv",
+    output_name_="test_bricks"
+)
 def brick_days(bricks: pd.DataFrame) -> pd.DataFrame:
     df_bricks = bricks.copy()
 
