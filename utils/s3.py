@@ -1,5 +1,4 @@
 import os
-from datetime import datetime
 
 import boto3
 from dotenv import load_dotenv

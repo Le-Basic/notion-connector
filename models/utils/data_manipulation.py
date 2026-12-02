@@ -1,13 +1,14 @@
-from dlt import source
+from typing import TypedDict
+
 import duckdb
 import pandas as pd
-from typing import Dict, Literal, TypedDict
+
 
 def fetch_raw_data(table_name: str, con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     return con.execute(f"SELECT * FROM notion_data.{table_name}").fetchdf()
 
 def fetch_and_rename(
-    table_name: str, columns: Dict[str, str], con: duckdb.DuckDBPyConnection
+    table_name: str, columns: dict[str, str], con: duckdb.DuckDBPyConnection
 ) -> pd.DataFrame:
     return (
         con.execute(f"SELECT * FROM notion_data.{table_name}")

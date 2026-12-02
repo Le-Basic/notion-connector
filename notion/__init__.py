@@ -2,7 +2,6 @@
 
 import os
 from collections.abc import Iterator
-from typing import Dict, List, Optional
 
 import dlt
 from dlt.common.typing import TDataItems

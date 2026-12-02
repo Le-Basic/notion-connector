@@ -1,9 +1,8 @@
 from datetime import date
 
+import models.utils.materialization  # noqa: F401  registers the `s3_csv` saver before @save_to.s3_csv is evaluated
 import pandas as pd
 from hamilton.function_modifiers import save_to
-
-import models.utils.materialization  # noqa: F401  registers the `s3_csv` saver before @save_to.s3_csv is evaluated
 
 
 @save_to.s3_csv(

@@ -1,6 +1,7 @@
 import duckdb
-from models.utils.data_manipulation import build_enriched_object, AdditionalProperties
 import pandas as pd
+
+from models.utils.data_manipulation import AdditionalProperties, build_enriched_object
 
 TASKS_COLUMNS = {
     "url": "notion_task_url",

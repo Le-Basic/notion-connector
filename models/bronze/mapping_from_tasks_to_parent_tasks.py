@@ -1,6 +1,8 @@
-import pandas as pd
-from models.lib import fetch_raw_data
 import duckdb
+import pandas as pd
+
+from models.lib import fetch_raw_data
+
 
 def mapping_from_tasks_to_parent_tasks(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     return fetch_raw_data("t_ches__properties__t_che_parent__relation", con).loc[:, ["id", "_dlt_parent_id"]]

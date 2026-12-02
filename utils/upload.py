@@ -35,9 +35,9 @@ def _upload_csv(file_name: str):
             target_folder.upload_file(f).execute_query()
         print(f"File {file_name} has been uploaded".format(file_name))
     except Exception as e:
-        print(f"Couldn't upload file {file_name}. Error : ${e}")
-
-
+        print(f"Couldn't upload file {file_name}. Error : {e}")
+        raise
+    
 def _get_target_folder():
     site = _get_shared_file_site()
     root_folder = site.drive.root
@@ -46,12 +46,9 @@ def _get_target_folder():
 
 def _get_shared_file_site():
     sites = client.sites.get().execute_query()
-    return [
-        site
-        for site in sites
-        if site.web_url == "https://lebasic.sharepoint.com/sites/Basic_shared_files"
-    ][0]
-
+    return next(
+        site for site in sites if site.web_url == "https://lebasic.sharepoint.com/sites/Basic_shared_files"
+    )
 
 def download_files(remote_folder, local_path):
     drive_items = remote_folder.children.get().execute_query()

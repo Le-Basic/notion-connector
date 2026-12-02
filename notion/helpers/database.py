@@ -1,4 +1,5 @@
-from typing import Any, Dict, Iterable, Optional
+from collections.abc import Iterable
+from typing import Any
 
 from dlt.common.typing import TDataItem
 
@@ -31,11 +32,11 @@ class NotionDatabase:
 
     def query(
         self,
-        filter_properties: Optional[Dict[str, Any]] = None,
-        filter_criteria: Optional[Dict[str, Any]] = None,
-        sorts: Optional[Dict[str, Any]] = None,
-        start_cursor: Optional[str] = None,
-        page_size: Optional[int] = None,
+        filter_properties: dict[str, Any] | None = None,
+        filter_criteria: dict[str, Any] | None = None,
+        sorts: dict[str, Any] | None = None,
+        start_cursor: str | None = None,
+        page_size: int | None = None,
     ) -> Iterable[TDataItem]:
         """Queries the database for records.
 
