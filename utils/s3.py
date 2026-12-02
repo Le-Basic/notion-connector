@@ -20,17 +20,3 @@ def get_s3_client():
         aws_secret_access_key=WASABI_SECRET_ACCESS_KEY,
         region_name=WASABI_REGION,
     )
-
-
-def backup_duckdb(db_path: str = "notion.duckdb", bucket: str = "notion-data") -> None:
-    today_timestamp = int(datetime.timestamp(datetime.now().replace(microsecond=0)))
-    with open(db_path, "rb") as db:
-        get_s3_client().put_object(
-            Bucket=bucket,
-            Key=f"notion-backups/notion-{today_timestamp}.duckdb",
-            Body=db,
-        )
-
-
-if __name__ == "__main__":
-    backup_duckdb()

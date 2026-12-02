@@ -7,8 +7,8 @@ from hamilton import registry
 from hamilton.io import utils
 from hamilton.io.data_adapters import DataSaver
 
-from upload import upload_as_csv
-from upload.s3 import get_s3_client
+from utils.s3 import get_s3_client
+from utils.upload import upload_as_csv
 
 
 @dataclasses.dataclass

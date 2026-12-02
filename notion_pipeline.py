@@ -1,6 +1,5 @@
 import dlt
 from notion import notion_databases
-from models import create_models
 
 
 def load_databases() -> None:
@@ -26,4 +25,3 @@ def load_databases() -> None:
 
 if __name__ == "__main__":
     load_databases()
-    create_models()

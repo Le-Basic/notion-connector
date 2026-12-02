@@ -1,6 +1,6 @@
 import pandas as pd
 
-from models.lib import fetch_relation
+from models.utils.data_manipulation import fetch_relation
 
 
 def int_tickets(int_tasks: pd.DataFrame, mapping_from_tasks_to_parent_tasks: pd.DataFrame, int_bricks: pd.DataFrame) -> pd.DataFrame:

@@ -1,6 +1,6 @@
 import pandas as pd
 import duckdb
-from models.lib import fetch_and_rename, fetch_raw_data, fetch_property
+from models.utils.data_manipulation import fetch_and_rename, fetch_raw_data, fetch_property
 
 PROJETS_COLUMN = {
     "properties___tat__status__name": "project_status",

@@ -1,5 +1,5 @@
 import duckdb
-from models.lib import build_enriched_object, AdditionalProperties
+from models.utils.data_manipulation import build_enriched_object, AdditionalProperties
 import pandas as pd
 
 TASKS_COLUMNS = {

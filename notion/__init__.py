@@ -1,16 +1,16 @@
 """A source that extracts data from Notion API"""
 
-from typing import List, Dict, Optional, Iterator
+import os
+from collections.abc import Iterator
+from typing import Dict, List, Optional
 
 import dlt
 from dlt.common.typing import TDataItems
 from dlt.sources import DltResource
+from dotenv import load_dotenv
 
 from .helpers.client import NotionClient
 from .helpers.database import NotionDatabase
-
-import os
-from dotenv import load_dotenv
 
 load_dotenv()
 env_api_key = os.getenv("NOTION_API_KEY", "")
@@ -18,7 +18,7 @@ env_api_key = os.getenv("NOTION_API_KEY", "")
 
 @dlt.resource
 def notion_pages(
-    page_ids: Optional[List[str]] = None, api_key: str = env_api_key
+    page_ids: list[str] | None = None, api_key: str = env_api_key
 ) -> Iterator[TDataItems]:
     """
     Retrieves pages from Notion.
@@ -46,7 +46,7 @@ def notion_pages(
 
 @dlt.source
 def notion_databases(
-    database_ids: Optional[List[Dict[str, str]]] = None, api_key: str = env_api_key
+    database_ids: list[dict[str, str]] | None = None, api_key: str = env_api_key
 ) -> Iterator[DltResource]:
     """
     Retrieves data from Notion databases.

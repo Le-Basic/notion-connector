@@ -1,6 +1,6 @@
 import duckdb
 import pandas as pd
-from models.lib import fetch_and_rename, fetch_raw_data, fetch_property
+from models.utils.data_manipulation import fetch_and_rename, fetch_raw_data, fetch_property
 
 
 ROLES_COLUMNS = {"id": "notion_id"}

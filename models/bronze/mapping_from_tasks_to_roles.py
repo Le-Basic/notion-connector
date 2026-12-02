@@ -1,5 +1,5 @@
 import pandas as pd
-from models.lib import fetch_raw_data
+from models.utils.data_manipulation import fetch_raw_data
 import duckdb
 
 def mapping_from_tasks_to_roles(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
