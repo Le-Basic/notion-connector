@@ -1,7 +1,7 @@
 import duckdb
 import pandas as pd
 
-from models.lib import fetch_raw_data
+from models.utils.data_manipulation import fetch_raw_data
 
 
 def mapping_from_tasks_to_parent_tasks(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:

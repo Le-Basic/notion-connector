@@ -4,7 +4,7 @@ from pathlib import Path
 import pandas as pd
 from dotenv import load_dotenv
 
-from .connection import client
+from utils.connection import client
 
 sharepoint_folder_path = "3%20-%20POLE%20DONNEES/Z%20-%20Divers%20Code%20et%20Programmation/Notion-connector/data/test_mp"
 local_folder = "exports"

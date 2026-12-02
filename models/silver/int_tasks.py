@@ -16,7 +16,6 @@ def int_tasks(tasks: pd.DataFrame, mapping_from_tasks_to_roles: pd.DataFrame, ro
     df_tasks_with_roles = fetch_relation(df_tasks, df_from_tasks_to_roles, roles)
     df_tasks_with_projects = fetch_relation(df_tasks_with_roles, df_from_tasks_to_project, df_projects)
 
-    df_tasks_with_projects.to_csv("df_tasks_with_projects.csv")
     return df_tasks_with_projects
 
 
