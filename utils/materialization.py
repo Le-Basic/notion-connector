@@ -57,7 +57,7 @@ class SharepointCSVUploader(DataSaver):
         upload_as_csv(data, self.file_name)
         return {
             **utils.get_dataframe_metadata(data),
-            "s3": {"file_name": self.file_name},
+            "sharepoint": {"file_name": self.file_name},
         }
 
     @classmethod

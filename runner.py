@@ -1,25 +1,26 @@
-import duckdb
+from typing import Any
+
 from hamilton import driver
 
+import notion
 from models import bronze, gold, silver
 
-dr = driver.Builder().with_modules(bronze, silver, gold).build()
 
-con = duckdb.connect("notion.duckdb")
-
-results = dr.execute(inputs={"con": con}, final_vars=["test_bricks", "test_brick_days"])
-print(results["cir_tickets_s3"])
-
-def execute_pipeline(final_models: list[str]):
-    con = _setup_connection()
+def execute_pipeline(final_models: list[str], overrides: dict[str, Any] | None= None):
     dr = _setup_driver()
-    results = dr.execute(inputs={"con": con}, final_vars=final_models)
+
+    if overrides is None:
+        results = dr.execute(final_vars=final_models)
+    else:
+        results = dr.execute(final_vars=final_models, overrides=overrides)
+
     for model in final_models:
         print(results[model])
 
 
 def _setup_driver():
-    return driver.Builder().with_modules(bronze, silver, gold).build()
+    return driver.Builder().with_modules(bronze, silver, gold, notion).build()
 
-def _setup_connection():
-    return duckdb.connect("notion.duckdb")
+
+if __name__ == "__main__":
+    execute_pipeline(final_models=["test_bricks", "test_brick_days"])

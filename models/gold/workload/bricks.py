@@ -17,7 +17,35 @@ def bricks(int_bricks: pd.DataFrame) -> pd.DataFrame:
     df_bricks = _compute_readiness(df_bricks)
     df_bricks = _filter_valid_bricks(df_bricks)
 
-    return df_bricks
+    df_bricks = df_bricks.rename(columns={
+        "id": "notion_task_id",
+
+    }, errors="raise")
+
+    return df_bricks.loc[:, ["notion_task_id",
+"notion_task_url",
+"notion_task_status",
+"notion_task_start_date",
+"notion_task_end_date",
+"notion_task_days_passed",
+"notion_task_days_allocated",
+"notion_task_parent_dlt_id",
+"notion_task_unique_id",
+"notion_task_created_time",
+"notion_task_last_edited_time",
+"responsable",
+"notion_task_title",
+"role_title",
+"project_status",
+"project_url",
+"project_title",
+"has_periode",
+"has_role",
+"has_allocation",
+"has_responsable",
+"is_in_less_than_3_months",
+"is_valid"]
+]
 
 def _compute_readiness(df_bricks: pd.DataFrame) -> pd.DataFrame:
     df_bricks["is_valid"] = df_bricks.apply(

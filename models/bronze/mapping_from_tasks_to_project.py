@@ -4,5 +4,5 @@ import pandas as pd
 from models.utils.data_manipulation import fetch_raw_data
 
 
-def mapping_from_tasks_to_projects(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
-    return fetch_raw_data("t_ches__properties__projet__relation", con).loc[:, ["id", "_dlt_parent_id"]]
+def mapping_from_tasks_to_projects(notion_db_extract: duckdb.DuckDBPyConnection) -> pd.DataFrame:
+    return fetch_raw_data("t_ches__properties__projet__relation", notion_db_extract).loc[:, ["id", "_dlt_parent_id"]]

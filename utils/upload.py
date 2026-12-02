@@ -33,7 +33,7 @@ def _upload_csv(file_name: str):
     try:
         with open(local_path, "rb") as f:
             target_folder.upload_file(f).execute_query()
-        print(f"File {file_name} has been uploaded".format(file_name))
+        print(f"File {file_name} has been uploaded")
     except Exception as e:
         print(f"Couldn't upload file {file_name}. Error : {e}")
         raise

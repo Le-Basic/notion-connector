@@ -24,8 +24,8 @@ ADDITIONAL_PROPERTIES: list[AdditionalProperties] = [{
         }]
 
 MAIN_TABLE = "t_ches"
-def tasks(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
-    df = build_enriched_object(con, MAIN_TABLE, TASKS_COLUMNS, ADDITIONAL_PROPERTIES)
+def tasks(notion_db_extract: duckdb.DuckDBPyConnection) -> pd.DataFrame:
+    df = build_enriched_object(notion_db_extract, MAIN_TABLE, TASKS_COLUMNS, ADDITIONAL_PROPERTIES)
     df_task_names = df.loc[:, ["id", "notion_task_title"]].copy()
     df_task_names["notion_task_title"] = df_task_names["notion_task_title"].fillna("").astype(str)
     df_task_names = df_task_names.groupby(by=["id"], as_index=False).agg({"notion_task_title": " ".join})

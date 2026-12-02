@@ -15,11 +15,15 @@ dependencies = [
     "numpy>=2.2.6",
     "office365-rest-python-client>=2.6.2",
     "pandas>=3.0.1",
+]
+
+[dependency-groups]
+dev = [
     "ruff>=0.17.6,<0.18.0",
 ]
 
 [tool.setuptools]
-py-modules = ["models", "notion", "upload"]
+py-modules = ["models", "notion", "utils"]
 
 [tool.uv]
 add-bounds = "major"
