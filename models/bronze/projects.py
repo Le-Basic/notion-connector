@@ -16,7 +16,7 @@ PROJETS_TITLE_COLUMNS = {
 }
 
 MAIN_TABLE = "projets"
-ADDITIONAL_PROPERTIES = ["nom__title"]
+ADDITIONAL_PROPERTIES = ["_empty__title"]
 
 
 def projects(notion_db_extract: duckdb.DuckDBPyConnection) -> pd.DataFrame:

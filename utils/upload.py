@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 
 from utils.connection import client
 
-sharepoint_folder_path = "3%20-%20POLE%20DONNEES/Z%20-%20Divers%20Code%20et%20Programmation/Notion-connector/data/test_mp"
+sharepoint_folder_path = "3%20-%20POLE%20DONNEES/Z%20-%20Divers%20Code%20et%20Programmation/Notion-connector/data/v2"
 local_folder = "exports"
 load_dotenv()
 ONLY_LOCAL_DUMP = os.getenv("ONLY_LOCAL_DUMP", "") == "True"

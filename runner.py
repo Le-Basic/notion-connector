@@ -23,4 +23,4 @@ def _setup_driver():
 
 
 if __name__ == "__main__":
-    execute_pipeline(final_models=["test_bricks", "test_brick_days"])
+    execute_pipeline(final_models=["upload_bricks", "upload_brick_days"])
