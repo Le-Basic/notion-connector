@@ -10,7 +10,7 @@ def int_tasks(tasks: pd.DataFrame, mapping_from_tasks_to_roles: pd.DataFrame, ro
 
     df_from_tasks_to_project = mapping_from_tasks_to_projects.copy()
     df_projects = projects.copy()
-    df_tasks["notion_task_start_date"] = pd.to_datetime(df_tasks["notion_task_start_date"])
+    df_tasks["notion_task_start_date"] = pd.to_datetime(df_tasks["notion_task_start_date"], format="ISO8601", utc=True).dt.tz_convert(None)
     df_tasks["notion_task_end_date"] = pd.to_datetime(df_tasks["notion_task_end_date"])
 
     df_tasks_with_roles = fetch_relation(df_tasks, df_from_tasks_to_roles, roles)

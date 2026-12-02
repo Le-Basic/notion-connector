@@ -1,6 +1,13 @@
-import pandas as pd
 import datetime
 
+import pandas as pd
+from hamilton.function_modifiers import save_to
+
+
+@save_to.sharepoint_csv(
+    file_name="bricks_2.csv",
+    output_name_="test_bricks"
+)
 def bricks(int_bricks: pd.DataFrame) -> pd.DataFrame:
 
     df_bricks = int_bricks.copy()
@@ -8,12 +15,9 @@ def bricks(int_bricks: pd.DataFrame) -> pd.DataFrame:
     df_bricks = _compute_fields_presence(df_bricks)
     df_bricks = _compute_less_than_3_months_field(df_bricks)
     df_bricks = _compute_readiness(df_bricks)
+    df_bricks = _filter_valid_bricks(df_bricks)
 
     return df_bricks
-
-def compute_bricks_precomputed_fields(df_bricks: pd.DataFrame) -> pd.DataFrame:
-    return df_bricks
-
 
 def _compute_readiness(df_bricks: pd.DataFrame) -> pd.DataFrame:
     df_bricks["is_valid"] = df_bricks.apply(
@@ -44,3 +48,19 @@ def _compute_less_than_3_months_field(df_bricks: pd.DataFrame) -> pd.DataFrame:
     df_bricks["is_in_less_than_3_months"] = (three_months_from_now_ts > df_bricks["notion_task_start_date"]) & (df_bricks["notion_task_start_date"].notna())
     return df_bricks
 
+
+def _filter_valid_bricks(df_bricks: pd.DataFrame) -> pd.DataFrame:
+    df_bricks_without_over = df_bricks[
+        ~(df_bricks["notion_task_status"].isin(["Annulé", "Terminé"]))
+    ]
+    inactive_project_statuses = [
+        "Prospection",
+        "TdR en cours",
+        "Début de négociation",
+        "Dead",
+        "Fini",
+    ]
+    df_bricks_without_inactive_projects = df_bricks_without_over[
+        ~(df_bricks_without_over["project_status"].isin(inactive_project_statuses))
+    ]
+    return df_bricks_without_inactive_projects
