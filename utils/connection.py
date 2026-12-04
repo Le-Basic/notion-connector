@@ -1,6 +1,7 @@
 import os
-from dotenv import load_dotenv
+
 import msal
+from dotenv import load_dotenv
 from office365.graph_client import GraphClient
 
 load_dotenv()

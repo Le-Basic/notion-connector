@@ -1,5 +1,14 @@
-import duckdb
 import pandas as pd
+from hamilton.function_modifiers import save_to
+
+
+@save_to.sharepoint_csv(file_name="brick_days.csv", output_name_="upload_brick_days")
+def workload_brick_days(bricks: pd.DataFrame) -> pd.DataFrame:
+    df_bricks = bricks.copy()
+
+    df_bricks = add_business_days_count(df_bricks)
+    df_bricks = compute_tasks_days(df_bricks)
+    return df_bricks
 
 
 def add_business_days_count(df_tasks: pd.DataFrame) -> pd.DataFrame:

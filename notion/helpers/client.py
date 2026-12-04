@@ -1,4 +1,5 @@
-from typing import Any, Dict, Iterator, Optional
+from collections.abc import Iterator
+from typing import Any
 
 from dlt.sources.helpers import requests
 
@@ -12,10 +13,10 @@ class NotionClient:
         api_key (str): The Notion API secret key.
     """
 
-    def __init__(self, api_key: Optional[str] = None):
+    def __init__(self, api_key: str | None = None):
         self.api_key = api_key
 
-    def _create_headers(self) -> Dict[str, str]:
+    def _create_headers(self) -> dict[str, str]:
         headers = {
             "accept": "application/json",
             "Notion-Version": "2022-06-28",
@@ -23,11 +24,11 @@ class NotionClient:
         }
         return headers
 
-    def _filter_out_none_values(self, dict_in: Dict[str, Any]) -> Dict[str, Any]:
+    def _filter_out_none_values(self, dict_in: dict[str, Any]) -> dict[str, Any]:
         return {k: v for k, v in dict_in.items() if v is not None}
 
     def get_endpoint(
-        self, resource: str, resource_id: str, subresource: Optional[str] = None
+        self, resource: str, resource_id: str, subresource: str | None = None
     ) -> str:
         """Returns the endpoint for a given resource.
 
@@ -45,7 +46,7 @@ class NotionClient:
         return url
 
     def fetch_resource(
-        self, resource: str, resource_id: str, subresource: Optional[str] = None
+        self, resource: str, resource_id: str, subresource: str | None = None
     ) -> Any:
         """Fetches a resource from the Notion API.
 
@@ -67,9 +68,9 @@ class NotionClient:
         self,
         resource: str,
         resource_id: str,
-        subresource: Optional[str] = None,
-        query_params: Optional[Dict[str, Any]] = None,
-        payload: Optional[Dict[str, Any]] = None,
+        subresource: str | None = None,
+        query_params: dict[str, Any] | None = None,
+        payload: dict[str, Any] | None = None,
     ) -> Any:
         """Sends a payload to the Notion API using the POST method.
 
@@ -105,12 +106,12 @@ class NotionClient:
 
     def search(
         self,
-        query: Optional[str] = None,
-        filter_criteria: Optional[Dict[str, Any]] = None,
-        sort: Optional[Dict[str, Any]] = None,
-        start_cursor: Optional[str] = None,
-        page_size: Optional[int] = None,
-    ) -> Iterator[Dict[str, Any]]:
+        query: str | None = None,
+        filter_criteria: dict[str, Any] | None = None,
+        sort: dict[str, Any] | None = None,
+        start_cursor: str | None = None,
+        page_size: int | None = None,
+    ) -> Iterator[dict[str, Any]]:
         """Searches all parent or child pages and databases that have been
         shared with an integration.
 
@@ -145,9 +146,7 @@ class NotionClient:
 
             response = self.send_payload("search", "", payload=filtered_payload)
 
-            for result in response.get("results", []):
-                yield result
-
+            yield from response.get("results", [])
             next_cursor = response.get("next_cursor")
             has_more = next_cursor is not None
             start_cursor = next_cursor
