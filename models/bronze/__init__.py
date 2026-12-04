@@ -15,7 +15,7 @@ __all__ = [
     "raw_mapping_from_tasks_to_parent_tasks",
     "raw_mapping_from_tasks_to_projects",
     "raw_mapping_from_tasks_to_roles",
-    "projects",
-    "roles",
-    "tasks",
+    "raw_projects",
+    "raw_roles",
+    "raw_tasks",
 ]
