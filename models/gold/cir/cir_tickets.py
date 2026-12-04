@@ -9,5 +9,5 @@ from hamilton.function_modifiers import save_to
     bucket="notion-data",
     key=f"exports/cir_tickets/cir_tickets-{date.today().isoformat()}.csv",
 )
-def cir_tickets(int_tickets: pd.DataFrame) -> pd.DataFrame:
-    return int_tickets
+def cir_tickets(tickets: pd.DataFrame) -> pd.DataFrame:
+    return tickets

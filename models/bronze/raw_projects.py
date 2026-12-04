@@ -19,7 +19,7 @@ MAIN_TABLE = "projets"
 ADDITIONAL_PROPERTIES = ["_empty__title"]
 
 
-def projects(notion_db_extract: duckdb.DuckDBPyConnection) -> pd.DataFrame:
+def raw_projects(notion_db_extract: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     df_projects = fetch_raw_data(MAIN_TABLE, notion_db_extract)
 
     df_projects = df_projects.rename(columns=PROJETS_COLUMN)
@@ -33,4 +33,6 @@ def projects(notion_db_extract: duckdb.DuckDBPyConnection) -> pd.DataFrame:
             PROJETS_TITLE_COLUMNS,
         )
 
-    return df_projects.loc[:, ["id"] + list(PROJETS_COLUMN.values()) + list(PROJETS_TITLE_COLUMNS.values())]
+    return df_projects.loc[
+        :, ["id"] + list(PROJETS_COLUMN.values()) + list(PROJETS_TITLE_COLUMNS.values())
+    ]

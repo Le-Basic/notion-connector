@@ -12,7 +12,8 @@ ROLES_TITLE_COLUMNS = {"plain_text": "role_title"}
 MAIN_TABLE = "r_les"
 ADDITIONAL_PROPERTIES: list[str] = ["r_le__title"]
 
-def roles(notion_db_extract: duckdb.DuckDBPyConnection) -> pd.DataFrame:
+
+def raw_roles(notion_db_extract: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     df_roles = fetch_raw_data(MAIN_TABLE, notion_db_extract)
 
     for property_name in ADDITIONAL_PROPERTIES:
