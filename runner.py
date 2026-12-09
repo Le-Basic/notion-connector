@@ -6,7 +6,7 @@ import notion
 from models import bronze, gold, silver
 
 
-def execute_pipeline(final_models: list[str], overrides: dict[str, Any] | None= None):
+def execute_pipeline(final_models: list[str], overrides: dict[str, Any] | None = None):
     dr = _setup_driver()
 
     if overrides is None:
@@ -23,4 +23,6 @@ def _setup_driver():
 
 
 if __name__ == "__main__":
-    execute_pipeline(final_models=["upload_bricks", "upload_brick_days"])
+    execute_pipeline(
+        final_models=["upload_bricks", "upload_bricks_days", "upload_dump_infos"]
+    )
