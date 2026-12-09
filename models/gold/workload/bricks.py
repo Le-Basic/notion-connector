@@ -36,6 +36,7 @@ def workload_bricks(bricks: pd.DataFrame) -> pd.DataFrame:
             "notion_task_unique_id",
             "notion_task_created_time",
             "notion_task_last_edited_time",
+            "notion_responsable_id",
             "responsable",
             "notion_task_title",
             "role_title",
