@@ -13,6 +13,7 @@ def workload_bricks(bricks: pd.DataFrame) -> pd.DataFrame:
     df_bricks = _compute_less_than_3_months_field(df_bricks)
     df_bricks = _compute_readiness(df_bricks)
     df_bricks = _filter_valid_bricks(df_bricks)
+    df_bricks = _add_business_days_count(df_bricks)
 
     df_bricks = df_bricks.rename(
         columns={
@@ -41,6 +42,8 @@ def workload_bricks(bricks: pd.DataFrame) -> pd.DataFrame:
             "project_status",
             "project_url",
             "project_title",
+            "allocated_per_business_day",
+            "business_days_count",
             "has_periode",
             "has_role",
             "has_allocation",
@@ -73,6 +76,33 @@ def _compute_fields_presence(df_bricks: pd.DataFrame) -> pd.DataFrame:
     df_bricks["has_allocation"] = df_bricks["notion_task_days_allocated"].notna()
     df_bricks["has_responsable"] = df_bricks["responsable"].notna()
     return df_bricks
+
+
+def _add_business_days_count(df_tasks: pd.DataFrame) -> pd.DataFrame:
+    df_tasks["business_days_count"] = df_tasks.apply(
+        lambda row: (
+            pd.bdate_range(
+                start=row["notion_task_start_date"],
+                end=row["notion_task_end_date"],
+            ).size
+            if pd.notnull(row["notion_task_start_date"])
+            and pd.notnull(row["notion_task_end_date"])
+            else None
+        ),
+        axis=1,
+    )
+    df_tasks["allocated_per_business_day"] = df_tasks.apply(
+        lambda row: (
+            (row["notion_task_days_allocated"] / row["business_days_count"])
+            if (
+                (row["notion_task_days_allocated"] is not None)
+                and (row["business_days_count"] != 0)
+            )
+            else 0
+        ),
+        axis=1,
+    )
+    return df_tasks
 
 
 def _compute_less_than_3_months_field(df_bricks: pd.DataFrame) -> pd.DataFrame:
