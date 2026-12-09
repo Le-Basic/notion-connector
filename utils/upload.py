@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 
 from utils.connection import client
 
-sharepoint_folder_path = "3%20-%20POLE%20DONNEES/Z%20-%20Divers%20Code%20et%20Programmation/Notion-connector/data/v2"
+sharepoint_folder_path = "3%20-%20POLE%20DONNEES/Z%20-%20Divers%20Code%20et%20Programmation/Notion-connector/data"
 local_folder = "exports"
 load_dotenv()
 ONLY_LOCAL_DUMP = os.getenv("ONLY_LOCAL_DUMP", "") == "True"
@@ -37,7 +37,8 @@ def _upload_csv(file_name: str):
     except Exception as e:
         print(f"Couldn't upload file {file_name}. Error : {e}")
         raise
-    
+
+
 def _get_target_folder():
     site = _get_shared_file_site()
     root_folder = site.drive.root
@@ -47,8 +48,11 @@ def _get_target_folder():
 def _get_shared_file_site():
     sites = client.sites.get().execute_query()
     return next(
-        site for site in sites if site.web_url == "https://lebasic.sharepoint.com/sites/Basic_shared_files"
+        site
+        for site in sites
+        if site.web_url == "https://lebasic.sharepoint.com/sites/Basic_shared_files"
     )
+
 
 def download_files(remote_folder, local_path):
     drive_items = remote_folder.children.get().execute_query()
