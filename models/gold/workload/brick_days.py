@@ -3,39 +3,11 @@ from hamilton.function_modifiers import save_to
 
 
 @save_to.sharepoint_csv(file_name="bricks_days.csv", output_name_="upload_bricks_days")
-def workload_bricks_days(bricks: pd.DataFrame) -> pd.DataFrame:
-    df_bricks = bricks.copy()
+def workload_bricks_days(workload_bricks: pd.DataFrame) -> pd.DataFrame:
+    df_bricks = workload_bricks.copy()
 
-    df_bricks = add_business_days_count(df_bricks)
     df_bricks = compute_tasks_days(df_bricks)
     return df_bricks
-
-
-def add_business_days_count(df_tasks: pd.DataFrame) -> pd.DataFrame:
-    df_tasks["business_days_count"] = df_tasks.apply(
-        lambda row: (
-            pd.bdate_range(
-                start=row["notion_task_start_date"],
-                end=row["notion_task_end_date"],
-            ).size
-            if pd.notnull(row["notion_task_start_date"])
-            and pd.notnull(row["notion_task_end_date"])
-            else None
-        ),
-        axis=1,
-    )
-    df_tasks["allocated_per_business_day"] = df_tasks.apply(
-        lambda row: (
-            (row["notion_task_days_allocated"] / row["business_days_count"])
-            if (
-                (row["notion_task_days_allocated"] is not None)
-                and (row["business_days_count"] != 0)
-            )
-            else 0
-        ),
-        axis=1,
-    )
-    return df_tasks
 
 
 def compute_tasks_days(df_tasks: pd.DataFrame) -> pd.DataFrame:

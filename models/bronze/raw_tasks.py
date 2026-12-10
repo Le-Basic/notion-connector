@@ -18,7 +18,13 @@ TASKS_COLUMNS = {
 }
 ADDITIONAL_PROPERTIES: list[AdditionalProperties] = [
     {"name": "nom__title", "columns_mapping": {"text__content": "notion_task_title"}},
-    {"name": "_r_esponsable__people", "columns_mapping": {"name": "responsable"}},
+    {
+        "name": "_r_esponsable__people",
+        "columns_mapping": {
+            "name": "responsable",
+            "id": "notion_responsable_id",
+        },
+    },
 ]
 
 MAIN_TABLE = "t_ches"
