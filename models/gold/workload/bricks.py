@@ -1,3 +1,4 @@
+from dateutil.utils import today
 import datetime
 
 import pandas as pd
@@ -9,10 +10,10 @@ def workload_bricks(bricks: pd.DataFrame) -> pd.DataFrame:
 
     df_bricks = bricks.copy()
 
-    df_bricks = _compute_fields_presence(df_bricks)
-    df_bricks = _compute_less_than_3_months_field(df_bricks)
-    df_bricks = _compute_readiness(df_bricks)
     df_bricks = _filter_valid_bricks(df_bricks)
+    df_bricks = _compute_fields_validity(df_bricks)
+    df_bricks = _compute_less_than_3_months_field(df_bricks)
+    df_bricks = _compute_is_valid(df_bricks)
     df_bricks = _add_business_days_count(df_bricks)
 
     df_bricks = df_bricks.rename(
@@ -49,26 +50,28 @@ def workload_bricks(bricks: pd.DataFrame) -> pd.DataFrame:
             "has_role",
             "has_allocation",
             "has_responsable",
+            "is_future_or_current_periode",
             "is_in_less_than_3_months",
             "is_valid",
         ],
     ]
 
 
-def _compute_readiness(df_bricks: pd.DataFrame) -> pd.DataFrame:
+def _compute_is_valid(df_bricks: pd.DataFrame) -> pd.DataFrame:
     df_bricks["is_valid"] = df_bricks.apply(
         lambda row: (
             row["has_periode"]
             and row["has_role"]
             and row["has_allocation"]
             and row["has_responsable"]
+            and row["is_future_or_current_periode"]
         ),
         axis=1,
     )
     return df_bricks
 
 
-def _compute_fields_presence(df_bricks: pd.DataFrame) -> pd.DataFrame:
+def _compute_fields_validity(df_bricks: pd.DataFrame) -> pd.DataFrame:
     df_bricks["has_periode"] = (df_bricks["notion_task_start_date"].notna()) & (
         df_bricks["notion_task_end_date"].notna()
     )
@@ -76,6 +79,10 @@ def _compute_fields_presence(df_bricks: pd.DataFrame) -> pd.DataFrame:
 
     df_bricks["has_allocation"] = df_bricks["notion_task_days_allocated"].notna()
     df_bricks["has_responsable"] = df_bricks["responsable"].notna()
+
+    df_bricks["is_future_or_current_periode"] = df_bricks["notion_task_end_date"].gt(
+        pd.Timestamp.today()
+    )
     return df_bricks
 
 
